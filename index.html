@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GazeSafe: A Multi-Arm Simulation Benchmark for Gaze-Guided Heavy-Load Assistance</title>
+  <meta name="description" content="GazeSafe evaluates how robot arms use human eye gaze to support heavy loads safely. Compare 11 policies across seven simulated industrial workspaces.">
+  <link rel="canonical" href="https://uark-aicv.github.io/GazeSafe/">
+  <meta property="og:title" content="GazeSafe: A Multi-Arm Simulation Benchmark for Gaze-Guided Heavy-Load Assistance">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://uark-aicv.github.io/GazeSafe/">
+  <meta property="og:image" content="https://uark-aicv.github.io/GazeSafe/assets/teaser.png">
+  <meta property="og:description" content="Which arms should support a heavy load, and which should wait? GazeSafe compares 11 robot policies across seven industrial workspaces in simulation.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/gaze.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('gazesafe-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch { /* The default palette is readable without local storage. */ }
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<nav aria-label="On this page">
+  <div class="wrap">
+    <a class="brand" href="#top">GazeSafe</a>
+    <div class="menu">
+      <a href="#abstract">Abstract</a><a href="#questions">Questions</a><a href="#benchmark">Benchmark</a>
+      <a href="#results">Results</a><a href="#controls">Controls</a><a href="#scaling">Scaling</a><a href="#bibtex">BibTeX</a>
+    </div>
+    <button id="theme" aria-label="Toggle color theme" title="Toggle light and dark themes">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13a9 9 0 1 1-10-10 7.1 7.1 0 0 0 10 10Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="wrap">
+    <h1><span>GazeSafe</span>: A Multi-Arm Simulation Benchmark for Gaze-Guided Heavy-Load Assistance</h1>
+    <p class="authors"><span>Trong-Thang Pham<sup>1</sup></span>, <span>Phu Loc Nguyen<sup>1</sup></span>, <span>Hao Vo<sup>1</sup></span>, <span>Ngo Xuan Cuong<sup>1</sup></span>, <span>Anh Nguyen<sup>2</sup></span>, <span>Hien Van Nguyen<sup>3</sup></span>, <span>Ngan Le<sup>1</sup></span></p>
+    <div class="affiliations">
+      <span><sup>1</sup>University of Arkansas, Fayetteville, USA</span>
+      <span><sup>2</sup>University of Liverpool, UK</span>
+      <span><sup>3</sup>University of Houston, USA</span>
+    </div>
+    <div class="resources">
+      <a href="#benchmark"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"/></svg>Benchmark</a>
+      <a href="#results"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/></svg>Results</a>
+      <a href="https://github.com/UARK-AICV/GazeSafe" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6"/></svg>GitHub</a>
+      <a href="#bibtex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V5a3 3 0 0 1 3-3h12v15H8a2.5 2.5 0 0 0 0 5h12M18 17v5"/></svg>BibTeX</a>
+    </div>
+    <dl class="stats">
+      <div><dt>Training demos</dt><dd>7,000</dd></div>
+      <div><dt>Test trials</dt><dd>700</dd></div>
+      <div><dt>Workspaces</dt><dd>7</dd></div>
+      <div><dt>Policies evaluated</dt><dd>11</dd></div>
+      <div><dt>Safe Success gain</dt><dd>+12.2<small> pp</small></dd></div>
+    </dl>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="overview">
+    <span class="kicker">Overview</span>
+    <h2>Which arms should move, and which should wait?</h2>
+    <p class="lede">A worker reaches for the last bolt holding up a 32 kg battery tray. The nearest robot arm must stay clear of the worker’s hand. The other three must catch the tray before it falls.</p>
+    <figure>
+      <a class="frame" href="assets/teaser.png"><img width="2400" height="648" src="assets/teaser.png" fetchpriority="high" alt="Side-by-side simulation of an idle team dropping a battery tray, a robot trapping the worker’s hand, and gaze-guided support keeping the hand clear."></a>
+      <figcaption><strong>Three outcomes for the same load.</strong> Idle arms let the tray drop. Moving too early can pinch a hand. The orange rays show the worker’s gaze, an early clue to which corner the worker will release.</figcaption>
+    </figure>
+  </section>
+
+  <section id="abstract">
+    <span class="kicker">Abstract</span>
+    <h2>Abstract</h2>
+    <div class="abstract"><p>Helping a person hold a heavy load changes standard robot safety. Unlike tabletop tasks where idling is safe, pausing under a suspended battery tray or engine shield drops the part onto the human worker, while early motion pinches hands. Because people look at a fastener before reaching, wearable eye gaze signals when to brace and which arms must wait. </p>
+      <p>We introduce <strong>GazeSafe</strong>, a physics-based benchmark for gaze-guided multi-arm safety across seven industrial workspaces (two to four arms, 5 to 34 kilogram loads) with 7,000 training demonstrations, 700 unseen trials, perturbations, and camera controls. </p>
+      <p>Across eleven learned policies, wearable eye gaze improves Safe Success on every policy with little speed cost, while fixed head cameras match gaze-free baselines and task-only Success Rate misses many safety failures. Even with 1,000 demonstrations, multi-stage Safe Success stays low, larger vision-language-action models and online reinforcement learning trail top action-chunking and multi-arm policies, three- and four-arm scaling fails from lost load support and wrong arm choice, and most policies remain too slow for real-time closed-loop control.</p></div>
+  </section>
+
+  <section id="questions">
+    <span class="kicker">Research questions</span>
+    <h2>What makes heavy-load assistance safe?</h2>
+    <div class="questions">
+      <article class="question"><span>Q1 · Eye gaze</span><h3>Does eye tracking make assistance safer?</h3><p>We compare the same policies with and without gaze. Two camera controls test whether an extra view alone explains the gain.</p></article>
+      <article class="question"><span>Q2 · Learning</span><h3>Can more demonstrations help?</h3><p>Removing two bolts in sequence tests whether an arm can keep supporting the first side while the worker frees the second.</p></article>
+      <article class="question"><span>Q3 · Coordination</span><h3>What changes with three or four arms?</h3><p>A wide shield can twist as it falls. A battery tray can tip at one corner. Each task requires several arms to share the load while one stays clear.</p></article>
+      <article class="question"><span>Q4 · Speed</span><h3>Can policies keep up with the worker?</h3><p>We measure how often each policy produces an action on a single GPU and compare that rate with the simulator’s 10 Hz control loop.</p></article>
+    </div>
+  </section>
+
+  <section id="benchmark">
+    <span class="kicker">Benchmark</span>
+    <h2>Seven workspaces, two to four robot arms</h2>
+    <p class="lede">Each workspace pairs 1,000 training demonstrations with 100 unseen test layouts. A room camera and wrist cameras capture the scene. The gaze condition adds a wearable camera view aligned with the worker’s eyes.</p>
+    <figure>
+      <a class="frame" href="assets/workspaces.png"><img loading="lazy" src="assets/workspaces.png" width="2600" height="833" alt="The seven workspaces and a four-frame rollout in which one arm yields while three arms brace a battery tray."></a>
+      <figcaption><strong>From gaze to support.</strong> In the four-arm example, the worker looks toward the front-left bolt. The nearby arm waits while the other three move into position and hold the tray level through release.</figcaption>
+    </figure>
+    <div class="data"><div class="scroll" role="region" tabindex="0" aria-label="Workspace specifications">
+      <table aria-label="GazeSafe workspace specifications">
+        <thead><tr><th scope="col">Workspace</th><th scope="col">Arms</th><th scope="col">Cameras</th><th scope="col">Load (kg)</th><th scope="col">Training (h)</th></tr></thead>
+        <tbody>
+          <tr class="group"><th colspan="5">Single-stage two-arm</th></tr>
+          <tr><th scope="row">Cabinet Doors</th><td>2</td><td>4</td><td>5–6</td><td>3.9</td></tr>
+          <tr><th scope="row">Ceiling Panel</th><td>2</td><td>4</td><td>18–22</td><td>2.6</td></tr>
+          <tr><th scope="row">Under-Car 1-Pin</th><td>2</td><td>4</td><td>23–26</td><td>2.6</td></tr>
+          <tr><th scope="row">Glass Rack</th><td>2</td><td>4</td><td>5–6</td><td>5.6</td></tr>
+          <tr class="group"><th colspan="5">Multi-stage two-arm</th></tr>
+          <tr><th scope="row">Under-Car Multi-Bolt</th><td>2</td><td>4</td><td>31–33</td><td>3.9</td></tr>
+          <tr class="group"><th colspan="5">Multi-arm</th></tr>
+          <tr><th scope="row">Wide Shield (3-Arm)</th><td>3</td><td>5</td><td>15–25</td><td>3.6</td></tr>
+          <tr><th scope="row">Under-Car (4-Arm)</th><td>4</td><td>6</td><td>31–34</td><td>3.4</td></tr></tbody>
+        <tfoot><tr><th scope="row">All workspaces</th><td>2–4</td><td>4–6</td><td>5–34</td><td>25.6</td></tr></tfoot>
+      </table>
+    </div></div>
+    <p class="note">Camera counts include the gaze view. Each camera records 320 × 240 RGB images. Training hours measure demonstration duration.</p>
+  </section>
+
+  <section id="results">
+    <span class="kicker">Evaluation</span>
+    <h2>Main results</h2>
+    <p class="lede">Across seven workspaces, all eleven policies improved their average Safe Success with gaze. The mean rose from <strong>28.0% to 40.2%</strong>. ACT reached 63.9%, the highest average in the study.</p>
+    <div class="data">
+      <div class="bar"><label for="workspace">Workspace</label><select id="workspace"><option value="0">All workspaces</option><option value="1">Cabinet Doors</option><option value="2">Ceiling Panel</option><option value="3">Under-Car 1-Pin</option><option value="4">Glass Rack</option><option value="5">Under-Car Multi-Bolt</option><option value="6">Wide Shield (3-Arm)</option><option value="7">Under-Car (4-Arm)</option></select></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Policy results with and without gaze">
+        <table id="scores" aria-label="Policy scores averaged over all workspaces">
+          <thead>
+            <tr><th scope="col" rowspan="2">Policy</th><th class="metric safe" scope="colgroup" colspan="3">Safe Success (%) ↑</th><th class="metric task" scope="colgroup" colspan="3">Success Rate (%) ↑</th></tr>
+            <tr><th class="metric safe" scope="col">No gaze</th><th class="safe" scope="col">Gaze</th><th class="safe" scope="col">Gain (pp)</th><th class="task" scope="col">No gaze</th><th class="task" scope="col">Gaze</th><th class="task" scope="col">Gain (pp)</th></tr>
+          </thead>
+          <tbody>
+          <tr class="group"><th colspan="7">Generalist and imitation policies</th></tr>
+          <tr class="policy"><th scope="row">ACT</th><td class="best">45.1</td><td class="best">63.9</td><td>+18.7</td><td class="best">62.1</td><td class="best">73.3</td><td>+11.1</td></tr>
+          <tr class="policy"><th scope="row">Diffusion Policy</th><td>42.1</td><td>52.7</td><td>+10.6</td><td>60.4</td><td>63.3</td><td>+2.9</td></tr>
+          <tr class="policy"><th scope="row">RDT-1B</th><td>24.0</td><td>31.6</td><td>+7.6</td><td>40.4</td><td>44.3</td><td>+3.9</td></tr>
+          <tr class="policy"><th scope="row">SmolVLA</th><td>30.0</td><td>41.9</td><td>+11.9</td><td>49.4</td><td>58.4</td><td>+9.0</td></tr>
+          <tr class="policy"><th scope="row">π<sub>0.5</sub> LoRA</th><td>27.1</td><td>44.3</td><td>+17.1</td><td>48.4</td><td>57.4</td><td>+9.0</td></tr>
+          <tr class="policy"><th scope="row">GR00T N1.6</th><td>30.3</td><td>44.9</td><td>+14.6</td><td>48.3</td><td>56.3</td><td>+8.0</td></tr>
+          <tr class="group"><th colspan="7">Multi-arm policies</th></tr>
+          <tr class="policy"><th scope="row">VLA-Fabric</th><td>38.4</td><td>50.6</td><td>+12.1</td><td>51.9</td><td>63.3</td><td>+11.4</td></tr>
+          <tr class="policy"><th scope="row">OpenHelix</th><td>15.9</td><td>30.0</td><td>+14.1</td><td>45.4</td><td>49.0</td><td>+3.6</td></tr>
+          <tr class="policy"><th scope="row">MA-VLA</th><td>18.4</td><td>26.4</td><td>+8.0</td><td>37.7</td><td>41.3</td><td>+3.6</td></tr>
+          <tr class="group"><th colspan="7">Online reinforcement learning</th></tr>
+          <tr class="policy"><th scope="row">π<sub>RL</sub></th><td>16.6</td><td>27.0</td><td>+10.4</td><td>40.1</td><td>40.3</td><td>+0.1</td></tr>
+          <tr class="policy"><th scope="row">SimpleVLA-RL</th><td>19.9</td><td>29.3</td><td>+9.4</td><td>33.3</td><td>43.0</td><td>+9.7</td></tr></tbody>
+          <tfoot><tr><th scope="row">11-policy average</th><td>28.0</td><td>40.2</td><td>+12.2</td><td>47.1</td><td>53.6</td><td>+6.6</td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+    <p class="note" id="scope" aria-live="polite">Mean across seven workspaces. Each policy runs 100 trials per workspace in each gaze condition.</p>
+    <p class="note">Blue cells mark the best score in each condition. Gains are percentage-point differences computed before rounding.</p>
+    <p class="limitations"><strong>Success Rate</strong> measures whether the arms hold the load through release. <strong>Safe Success</strong> also requires that the arms avoid dropping the load, pinching a hand, making unsafe contact, getting too close or moving when the worker aborts.</p>
+  </section>
+
+  <section id="controls">
+    <span class="kicker">Camera controls</span>
+    <h2>What does eye tracking add?</h2>
+    <p class="lede">Replacing the gaze view with a fixed head camera lowered Safe Success from 99% to 67% for VLA-Fabric on Cabinet Doors and from 64% to 34% for ACT on Ceiling Panel. Both scores were close to the corresponding gaze-free baselines.</p>
+    <figure class="compact">
+      <a class="frame" href="assets/controls.png"><img loading="lazy" width="1560" height="745" src="assets/controls.png" alt="Bar charts comparing gaze, dropping a wrist view, a fixed head camera, no gaze and shuffled gaze for two policies."></a>
+      <figcaption><strong>Two camera ablations.</strong> Removing one wrist view kept Safe Success within five points of the full gaze setup. Substituting another trial’s gaze view reduced it to 39% on Cabinet Doors and 33% on Ceiling Panel.</figcaption>
+    </figure>
+  </section>
+
+  <section id="scaling">
+    <span class="kicker">Scaling and runtime</span>
+    <h2>Where policies still struggle</h2>
+    <p class="lede">On the two-bolt task, ACT improved from 14% to 34% Safe Success as the training set grew from 72 to 1,000 demonstrations. With three or four arms, most failed trials involved losing support or choosing the wrong arms.</p>
+    <figure>
+      <a class="frame" href="assets/scaling.png"><img loading="lazy" width="2460" height="646" src="assets/scaling.png" alt="Plots of demonstration count, causes of three- and four-arm failures, and the trade-off between inference speed and Safe Success."></a>
+      <figcaption><strong>Training data, coordination and speed.</strong> Failure causes can overlap. With gaze, only ACT (79.3 Hz) and VLA-Fabric (10.2 Hz) reached 10 Hz on a single RTX A6000 in the two-arm setup.</figcaption>
+    </figure>
+    <p class="limitations"><strong>Scope.</strong> These evaluations use lock-step simulation, scripted human motions and simplified contact models. Physical robots working with people wearing eye trackers remain an open validation step.</p>
+  </section>
+
+  <section id="bibtex">
+    <span class="kicker">Citation</span>
+    <h2>BibTeX</h2>
+    <div class="citation">
+      <div class="bar"><span>Cite this work</span><button id="copy" aria-live="polite">Copy</button></div>
+      <pre id="bib" tabindex="0">@misc{pham2026gazesafe,
+  title  = {{GazeSafe}: A Multi-Arm Simulation Benchmark for
+            Gaze-Guided Heavy-Load Assistance},
+  author = {Pham, Trong-Thang and Nguyen, Phu Loc and Vo, Hao and
+            Cuong, Ngo Xuan and Nguyen, Anh and Nguyen, Hien Van and Le, Ngan},
+  year   = {2026},
+  url    = {https://uark-aicv.github.io/GazeSafe/}
+}</pre>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="orgs"><span>University of Arkansas</span><span>University of Liverpool</span><span>University of Houston</span></div>
+    <p>© 2026 GazeSafe · Design adapted from <a href="https://uark-aicv.github.io/DriveSpatial/">DriveSpatial</a></p>
+  </div>
+</footer>
+<dialog id="zoom" aria-label="Enlarged figure">
+  <button type="button" aria-label="Close enlarged figure">Close ×</button>
+  <img alt="">
+</dialog>
+</body>
+</html>
