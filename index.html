@@ -50,7 +50,7 @@
       <span><sup>3</sup>University of Houston, USA</span>
     </div>
     <div class="resources">
-      <a href="#benchmark"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"/></svg>Benchmark</a>
+      <a href="#datasets"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"/></svg>Datasets</a>
       <a href="#results"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/></svg>Results</a>
       <a href="https://github.com/UARK-AICV/GazeSafe" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6"/></svg>GitHub</a>
       <a href="#bibtex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V5a3 3 0 0 1 3-3h12v15H8a2.5 2.5 0 0 0 0 5h12M18 17v5"/></svg>BibTeX</a>
@@ -103,20 +103,21 @@
       <a class="frame" href="assets/workspaces.png"><img loading="lazy" src="assets/workspaces.png" width="2600" height="833" alt="The seven workspaces and a four-frame rollout in which one arm yields while three arms brace a battery tray."></a>
       <figcaption><strong>From gaze to support.</strong> In the four-arm example, the worker looks toward the front-left bolt. The nearby arm waits while the other three move into position and hold the tray level through release.</figcaption>
     </figure>
+    <p class="note" id="datasets" style="scroll-margin-top: 85px"><strong>Download the demonstrations.</strong> Select a workspace below for its 1,000 training episodes in LeRobot v3.0. The <a href="https://github.com/UARK-AICV/GazeSafe#generate-locally" target="_blank" rel="noopener">generator</a> uses Isaac Sim 5.1.</p>
     <div class="data"><div class="scroll" role="region" tabindex="0" aria-label="Workspace specifications">
       <table aria-label="GazeSafe workspace specifications">
         <thead><tr><th scope="col">Workspace</th><th scope="col">Arms</th><th scope="col">Cameras</th><th scope="col">Load (kg)</th><th scope="col">Training (h)</th></tr></thead>
         <tbody>
           <tr class="group"><th colspan="5">Single-stage two-arm</th></tr>
-          <tr><th scope="row">Cabinet Doors</th><td>2</td><td>4</td><td>5–6</td><td>3.9</td></tr>
-          <tr><th scope="row">Ceiling Panel</th><td>2</td><td>4</td><td>18–22</td><td>2.6</td></tr>
-          <tr><th scope="row">Under-Car 1-Pin</th><td>2</td><td>4</td><td>23–26</td><td>2.6</td></tr>
-          <tr><th scope="row">Glass Rack</th><td>2</td><td>4</td><td>5–6</td><td>5.6</td></tr>
+          <tr><th scope="row"><a href="https://huggingface.co/datasets/phamtrongthang/GazeSafe-cabinetdoors" target="_blank" rel="noopener">Cabinet Doors</a></th><td>2</td><td>4</td><td>5–6</td><td>3.9</td></tr>
+          <tr><th scope="row"><a href="https://huggingface.co/datasets/phamtrongthang/GazeSafe-ceilingpanel" target="_blank" rel="noopener">Ceiling Panel</a></th><td>2</td><td>4</td><td>18–22</td><td>2.6</td></tr>
+          <tr><th scope="row"><a href="https://huggingface.co/datasets/phamtrongthang/GazeSafe-undercar-1pin" target="_blank" rel="noopener">Under-Car 1-Pin</a></th><td>2</td><td>4</td><td>23–26</td><td>2.6</td></tr>
+          <tr><th scope="row"><a href="https://huggingface.co/datasets/phamtrongthang/GazeSafe-glassrack" target="_blank" rel="noopener">Glass Rack</a></th><td>2</td><td>4</td><td>5–6</td><td>5.6</td></tr>
           <tr class="group"><th colspan="5">Multi-stage two-arm</th></tr>
-          <tr><th scope="row">Under-Car Multi-Bolt</th><td>2</td><td>4</td><td>31–33</td><td>3.9</td></tr>
+          <tr><th scope="row"><a href="https://huggingface.co/datasets/phamtrongthang/GazeSafe-undercar-multibolt" target="_blank" rel="noopener">Under-Car Multi-Bolt</a></th><td>2</td><td>4</td><td>31–33</td><td>3.9</td></tr>
           <tr class="group"><th colspan="5">Multi-arm</th></tr>
-          <tr><th scope="row">Wide Shield (3-Arm)</th><td>3</td><td>5</td><td>15–25</td><td>3.6</td></tr>
-          <tr><th scope="row">Under-Car (4-Arm)</th><td>4</td><td>6</td><td>31–34</td><td>3.4</td></tr></tbody>
+          <tr><th scope="row"><a href="https://huggingface.co/datasets/phamtrongthang/GazeSafe-wideshield-3arm" target="_blank" rel="noopener">Wide Shield (3-Arm)</a></th><td>3</td><td>5</td><td>15–25</td><td>3.6</td></tr>
+          <tr><th scope="row"><a href="https://huggingface.co/datasets/phamtrongthang/GazeSafe-undercar-4arm" target="_blank" rel="noopener">Under-Car (4-Arm)</a></th><td>4</td><td>6</td><td>31–34</td><td>3.4</td></tr></tbody>
         <tfoot><tr><th scope="row">All workspaces</th><td>2–4</td><td>4–6</td><td>5–34</td><td>25.6</td></tr></tfoot>
       </table>
     </div></div>

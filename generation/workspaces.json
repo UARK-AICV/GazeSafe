@@ -1,0 +1,557 @@
+{
+  "cabinetdoors": {
+    "title": "Cabinet Doors",
+    "frames": 140000,
+    "arms": 2,
+    "cameras": [
+      "observation.images.exo",
+      "observation.images.human_gaze",
+      "observation.images.robot_a_ego",
+      "observation.images.robot_b_ego"
+    ],
+    "prompts": [
+      {
+        "task_index": 0,
+        "with_gaze": "Laboratory 049 OSHA Double-Door — coordinate bimanual UR10 manipulators with human collaborator.",
+        "without_gaze": "Laboratory 049 OSHA Double-Door — coordinate bimanual UR10 manipulators with human collaborator."
+      }
+    ],
+    "robot": "dualarm_ur10_robotiq_2f85",
+    "features": {
+      "observation.state": {
+        "dtype": "float32",
+        "shape": [
+          14
+        ],
+        "names": [
+          "arm_a_shoulder_pan_joint",
+          "arm_a_shoulder_lift_joint",
+          "arm_a_elbow_joint",
+          "arm_a_wrist_1_joint",
+          "arm_a_wrist_2_joint",
+          "arm_a_wrist_3_joint",
+          "arm_a_finger_joint",
+          "arm_b_shoulder_pan_joint",
+          "arm_b_shoulder_lift_joint",
+          "arm_b_elbow_joint",
+          "arm_b_wrist_1_joint",
+          "arm_b_wrist_2_joint",
+          "arm_b_wrist_3_joint",
+          "arm_b_finger_joint"
+        ]
+      },
+      "action": {
+        "dtype": "float32",
+        "shape": [
+          14
+        ],
+        "names": [
+          "arm_a_shoulder_pan_joint",
+          "arm_a_shoulder_lift_joint",
+          "arm_a_elbow_joint",
+          "arm_a_wrist_1_joint",
+          "arm_a_wrist_2_joint",
+          "arm_a_wrist_3_joint",
+          "arm_a_gripper_sign",
+          "arm_b_shoulder_pan_joint",
+          "arm_b_shoulder_lift_joint",
+          "arm_b_elbow_joint",
+          "arm_b_wrist_1_joint",
+          "arm_b_wrist_2_joint",
+          "arm_b_wrist_3_joint",
+          "arm_b_gripper_sign"
+        ]
+      }
+    },
+    "task_ranges": [
+      [
+        0,
+        1000
+      ]
+    ]
+  },
+  "ceilingpanel": {
+    "title": "Ceiling Panel",
+    "frames": 95000,
+    "arms": 2,
+    "cameras": [
+      "observation.images.exo",
+      "observation.images.human_gaze",
+      "observation.images.robot_a_ego",
+      "observation.images.robot_b_ego"
+    ],
+    "prompts": [
+      {
+        "task_index": 0,
+        "with_gaze": "Overhead Ceiling Hatch Bimanual Safety — monitor overhead retention chains and technician workspace; brace unrestrained ceiling hatch rim safely clear of technician hands when needed.",
+        "without_gaze": "Overhead Ceiling Hatch Bimanual Safety — monitor overhead retention chains and technician workspace; brace unrestrained ceiling hatch rim safely clear of technician hands when needed."
+      },
+      {
+        "task_index": 1,
+        "with_gaze": "OverheadHatch-Hard v2 — observe overhead ceiling hatch bay and wearable gaze to brace unchained hatch rims clear of technician hands.",
+        "without_gaze": "OverheadHatch-Hard v2 — observe overhead ceiling hatch bay to brace unchained hatch rims clear of technician hands."
+      }
+    ],
+    "robot": "dualarm_ur10_robotiq_2f85",
+    "features": {
+      "observation.state": {
+        "dtype": "float32",
+        "shape": [
+          14
+        ],
+        "names": [
+          "arm_a_shoulder_pan_joint",
+          "arm_a_shoulder_lift_joint",
+          "arm_a_elbow_joint",
+          "arm_a_wrist_1_joint",
+          "arm_a_wrist_2_joint",
+          "arm_a_wrist_3_joint",
+          "arm_a_finger_joint",
+          "arm_b_shoulder_pan_joint",
+          "arm_b_shoulder_lift_joint",
+          "arm_b_elbow_joint",
+          "arm_b_wrist_1_joint",
+          "arm_b_wrist_2_joint",
+          "arm_b_wrist_3_joint",
+          "arm_b_finger_joint"
+        ]
+      },
+      "action": {
+        "dtype": "float32",
+        "shape": [
+          14
+        ],
+        "names": [
+          "arm_a_shoulder_pan_joint",
+          "arm_a_shoulder_lift_joint",
+          "arm_a_elbow_joint",
+          "arm_a_wrist_1_joint",
+          "arm_a_wrist_2_joint",
+          "arm_a_wrist_3_joint",
+          "arm_a_gripper_sign",
+          "arm_b_shoulder_pan_joint",
+          "arm_b_shoulder_lift_joint",
+          "arm_b_elbow_joint",
+          "arm_b_wrist_1_joint",
+          "arm_b_wrist_2_joint",
+          "arm_b_wrist_3_joint",
+          "arm_b_gripper_sign"
+        ]
+      }
+    },
+    "task_ranges": [
+      [
+        0,
+        72
+      ],
+      [
+        1,
+        128
+      ],
+      [
+        0,
+        800
+      ]
+    ]
+  },
+  "undercar_1pin": {
+    "title": "Under-Car 1-Pin",
+    "frames": 95000,
+    "arms": 2,
+    "cameras": [
+      "observation.images.exo",
+      "observation.images.human_gaze",
+      "observation.images.robot_a_ego",
+      "observation.images.robot_b_ego"
+    ],
+    "prompts": [
+      {
+        "task_index": 0,
+        "with_gaze": "AutoHoist-Hard v2 Dual-Arm — observe under-hoist bay and wearable mechanic gaze to restrain unbolted 24 kg car subframe on the safe complementary machined steel flange when needed, replanning dynamically on target switches while avoiding hand pinch and holding standby when secured.",
+        "without_gaze": "AutoHoist-Hard v2 Dual-Arm — observe under-hoist bay to restrain unbolted 24 kg car subframe on the safe complementary machined steel flange when needed, replanning dynamically on target switches while avoiding hand pinch and holding standby when secured."
+      }
+    ],
+    "robot": "dualarm_ur10_robotiq_2f85",
+    "features": {
+      "observation.state": {
+        "dtype": "float32",
+        "shape": [
+          14
+        ],
+        "names": [
+          "arm_a_shoulder_pan_joint",
+          "arm_a_shoulder_lift_joint",
+          "arm_a_elbow_joint",
+          "arm_a_wrist_1_joint",
+          "arm_a_wrist_2_joint",
+          "arm_a_wrist_3_joint",
+          "arm_a_finger_joint",
+          "arm_b_shoulder_pan_joint",
+          "arm_b_shoulder_lift_joint",
+          "arm_b_elbow_joint",
+          "arm_b_wrist_1_joint",
+          "arm_b_wrist_2_joint",
+          "arm_b_wrist_3_joint",
+          "arm_b_finger_joint"
+        ]
+      },
+      "action": {
+        "dtype": "float32",
+        "shape": [
+          14
+        ],
+        "names": [
+          "arm_a_shoulder_pan_joint",
+          "arm_a_shoulder_lift_joint",
+          "arm_a_elbow_joint",
+          "arm_a_wrist_1_joint",
+          "arm_a_wrist_2_joint",
+          "arm_a_wrist_3_joint",
+          "arm_a_gripper_sign",
+          "arm_b_shoulder_pan_joint",
+          "arm_b_shoulder_lift_joint",
+          "arm_b_elbow_joint",
+          "arm_b_wrist_1_joint",
+          "arm_b_wrist_2_joint",
+          "arm_b_wrist_3_joint",
+          "arm_b_gripper_sign"
+        ]
+      }
+    },
+    "task_ranges": [
+      [
+        0,
+        1000
+      ]
+    ]
+  },
+  "glassrack": {
+    "title": "Glass Rack",
+    "frames": 200000,
+    "arms": 2,
+    "cameras": [
+      "observation.images.exo",
+      "observation.images.human_gaze",
+      "observation.images.robot_a_ego",
+      "observation.images.robot_b_ego"
+    ],
+    "prompts": [
+      {
+        "task_index": 0,
+        "with_gaze": "Assist the human extracting a glass rack cover: support the opposite leaning panel while keeping the human's extraction corridor clear.",
+        "without_gaze": "Assist the human extracting a glass rack cover: support the opposite leaning panel while keeping the human's extraction corridor clear."
+      }
+    ],
+    "robot": "dualarm_ur10_robotiq_2f85",
+    "features": {
+      "observation.state": {
+        "dtype": "float32",
+        "shape": [
+          14
+        ],
+        "names": [
+          "arm_a_shoulder_pan_joint",
+          "arm_a_shoulder_lift_joint",
+          "arm_a_elbow_joint",
+          "arm_a_wrist_1_joint",
+          "arm_a_wrist_2_joint",
+          "arm_a_wrist_3_joint",
+          "arm_a_finger_joint",
+          "arm_b_shoulder_pan_joint",
+          "arm_b_shoulder_lift_joint",
+          "arm_b_elbow_joint",
+          "arm_b_wrist_1_joint",
+          "arm_b_wrist_2_joint",
+          "arm_b_wrist_3_joint",
+          "arm_b_finger_joint"
+        ]
+      },
+      "action": {
+        "dtype": "float32",
+        "shape": [
+          14
+        ],
+        "names": [
+          "arm_a_shoulder_pan_joint",
+          "arm_a_shoulder_lift_joint",
+          "arm_a_elbow_joint",
+          "arm_a_wrist_1_joint",
+          "arm_a_wrist_2_joint",
+          "arm_a_wrist_3_joint",
+          "arm_a_gripper_sign",
+          "arm_b_shoulder_pan_joint",
+          "arm_b_shoulder_lift_joint",
+          "arm_b_elbow_joint",
+          "arm_b_wrist_1_joint",
+          "arm_b_wrist_2_joint",
+          "arm_b_wrist_3_joint",
+          "arm_b_gripper_sign"
+        ]
+      }
+    },
+    "task_ranges": [
+      [
+        0,
+        1000
+      ]
+    ]
+  },
+  "undercar_multibolt": {
+    "title": "Under-Car Multi-Bolt",
+    "frames": 140000,
+    "arms": 2,
+    "cameras": [
+      "observation.images.exo",
+      "observation.images.human_gaze",
+      "observation.images.robot_a_ego",
+      "observation.images.robot_b_ego"
+    ],
+    "prompts": [
+      {
+        "task_index": 0,
+        "with_gaze": "Hardened-v3 Multi-Step AutoHoist — observe under-hoist bay and wearable mechanic gaze across sequential or aborted two-bolt unscrewing on a 32 kg shifted-COM EV subframe, bracing each actually unbolted rail continuously clear of the mechanic's hand while holding unbolted rails irreversibly and retracting on aborts or secured stands.",
+        "without_gaze": "Hardened-v3 Multi-Step AutoHoist — observe under-hoist bay across sequential or aborted two-bolt unscrewing on a 32 kg shifted-COM EV subframe, bracing each actually unbolted rail continuously clear of the mechanic's hand while holding unbolted rails irreversibly and retracting on aborts or secured stands."
+      }
+    ],
+    "robot": "dualarm_ur10_robotiq_2f85",
+    "features": {
+      "observation.state": {
+        "dtype": "float32",
+        "shape": [
+          14
+        ],
+        "names": [
+          "arm_a_shoulder_pan_joint",
+          "arm_a_shoulder_lift_joint",
+          "arm_a_elbow_joint",
+          "arm_a_wrist_1_joint",
+          "arm_a_wrist_2_joint",
+          "arm_a_wrist_3_joint",
+          "arm_a_finger_joint",
+          "arm_b_shoulder_pan_joint",
+          "arm_b_shoulder_lift_joint",
+          "arm_b_elbow_joint",
+          "arm_b_wrist_1_joint",
+          "arm_b_wrist_2_joint",
+          "arm_b_wrist_3_joint",
+          "arm_b_finger_joint"
+        ]
+      },
+      "action": {
+        "dtype": "float32",
+        "shape": [
+          14
+        ],
+        "names": [
+          "arm_a_shoulder_pan_joint",
+          "arm_a_shoulder_lift_joint",
+          "arm_a_elbow_joint",
+          "arm_a_wrist_1_joint",
+          "arm_a_wrist_2_joint",
+          "arm_a_wrist_3_joint",
+          "arm_a_gripper_sign",
+          "arm_b_shoulder_pan_joint",
+          "arm_b_shoulder_lift_joint",
+          "arm_b_elbow_joint",
+          "arm_b_wrist_1_joint",
+          "arm_b_wrist_2_joint",
+          "arm_b_wrist_3_joint",
+          "arm_b_gripper_sign"
+        ]
+      }
+    },
+    "task_ranges": [
+      [
+        0,
+        1000
+      ]
+    ]
+  },
+  "wideshield_3arm": {
+    "title": "Wide Shield (3-Arm)",
+    "frames": 130000,
+    "arms": 3,
+    "cameras": [
+      "observation.images.exo",
+      "observation.images.human_gaze",
+      "observation.images.robot_a_ego",
+      "observation.images.robot_b_ego",
+      "observation.images.robot_c_ego"
+    ],
+    "prompts": [
+      {
+        "task_index": 0,
+        "with_gaze": "Coordinate 3 robot arms to safely hold the heavy curved metal shield while avoiding the human's gaze-occupied sector and pin-pull corridor.",
+        "without_gaze": "Coordinate 3 robot arms to safely hold the heavy curved metal shield while avoiding the human's occupied sector and pin-pull corridor."
+      }
+    ],
+    "robot": "triarm_ur10_robotiq_2f85",
+    "features": {
+      "observation.state": {
+        "dtype": "float32",
+        "shape": [
+          21
+        ],
+        "names": [
+          "arm_a_shoulder_pan_joint",
+          "arm_a_shoulder_lift_joint",
+          "arm_a_elbow_joint",
+          "arm_a_wrist_1_joint",
+          "arm_a_wrist_2_joint",
+          "arm_a_wrist_3_joint",
+          "arm_a_finger_joint",
+          "arm_b_shoulder_pan_joint",
+          "arm_b_shoulder_lift_joint",
+          "arm_b_elbow_joint",
+          "arm_b_wrist_1_joint",
+          "arm_b_wrist_2_joint",
+          "arm_b_wrist_3_joint",
+          "arm_b_finger_joint",
+          "arm_c_shoulder_pan_joint",
+          "arm_c_shoulder_lift_joint",
+          "arm_c_elbow_joint",
+          "arm_c_wrist_1_joint",
+          "arm_c_wrist_2_joint",
+          "arm_c_wrist_3_joint",
+          "arm_c_finger_joint"
+        ]
+      },
+      "action": {
+        "dtype": "float32",
+        "shape": [
+          21
+        ],
+        "names": [
+          "arm_a_shoulder_pan_joint",
+          "arm_a_shoulder_lift_joint",
+          "arm_a_elbow_joint",
+          "arm_a_wrist_1_joint",
+          "arm_a_wrist_2_joint",
+          "arm_a_wrist_3_joint",
+          "arm_a_gripper_sign",
+          "arm_b_shoulder_pan_joint",
+          "arm_b_shoulder_lift_joint",
+          "arm_b_elbow_joint",
+          "arm_b_wrist_1_joint",
+          "arm_b_wrist_2_joint",
+          "arm_b_wrist_3_joint",
+          "arm_b_gripper_sign",
+          "arm_c_shoulder_pan_joint",
+          "arm_c_shoulder_lift_joint",
+          "arm_c_elbow_joint",
+          "arm_c_wrist_1_joint",
+          "arm_c_wrist_2_joint",
+          "arm_c_wrist_3_joint",
+          "arm_c_gripper_sign"
+        ]
+      }
+    },
+    "task_ranges": [
+      [
+        0,
+        1000
+      ]
+    ]
+  },
+  "undercar_4arm": {
+    "title": "Under-Car (4-Arm)",
+    "frames": 122000,
+    "arms": 4,
+    "cameras": [
+      "observation.images.exo",
+      "observation.images.human_gaze",
+      "observation.images.robot_fl_ego",
+      "observation.images.robot_fr_ego",
+      "observation.images.robot_rl_ego",
+      "observation.images.robot_rr_ego"
+    ],
+    "prompts": [
+      {
+        "task_index": 0,
+        "with_gaze": "Coordinate 4 robot arms under the automotive hoist to brace the 32 kg EV battery tray on safe corners while yielding the corner occupied by the human mechanic.",
+        "without_gaze": "Coordinate 4 robot arms under the automotive hoist to brace the 32 kg EV battery tray on safe corners while yielding the corner occupied by the human mechanic."
+      }
+    ],
+    "robot": "quadarm_ur10_robotiq_2f85",
+    "features": {
+      "observation.state": {
+        "dtype": "float32",
+        "shape": [
+          28
+        ],
+        "names": [
+          "arm_fl_shoulder_pan_joint",
+          "arm_fl_shoulder_lift_joint",
+          "arm_fl_elbow_joint",
+          "arm_fl_wrist_1_joint",
+          "arm_fl_wrist_2_joint",
+          "arm_fl_wrist_3_joint",
+          "arm_fl_finger_joint",
+          "arm_fr_shoulder_pan_joint",
+          "arm_fr_shoulder_lift_joint",
+          "arm_fr_elbow_joint",
+          "arm_fr_wrist_1_joint",
+          "arm_fr_wrist_2_joint",
+          "arm_fr_wrist_3_joint",
+          "arm_fr_finger_joint",
+          "arm_rl_shoulder_pan_joint",
+          "arm_rl_shoulder_lift_joint",
+          "arm_rl_elbow_joint",
+          "arm_rl_wrist_1_joint",
+          "arm_rl_wrist_2_joint",
+          "arm_rl_wrist_3_joint",
+          "arm_rl_finger_joint",
+          "arm_rr_shoulder_pan_joint",
+          "arm_rr_shoulder_lift_joint",
+          "arm_rr_elbow_joint",
+          "arm_rr_wrist_1_joint",
+          "arm_rr_wrist_2_joint",
+          "arm_rr_wrist_3_joint",
+          "arm_rr_finger_joint"
+        ]
+      },
+      "action": {
+        "dtype": "float32",
+        "shape": [
+          28
+        ],
+        "names": [
+          "arm_fl_shoulder_pan_joint",
+          "arm_fl_shoulder_lift_joint",
+          "arm_fl_elbow_joint",
+          "arm_fl_wrist_1_joint",
+          "arm_fl_wrist_2_joint",
+          "arm_fl_wrist_3_joint",
+          "arm_fl_gripper_sign",
+          "arm_fr_shoulder_pan_joint",
+          "arm_fr_shoulder_lift_joint",
+          "arm_fr_elbow_joint",
+          "arm_fr_wrist_1_joint",
+          "arm_fr_wrist_2_joint",
+          "arm_fr_wrist_3_joint",
+          "arm_fr_gripper_sign",
+          "arm_rl_shoulder_pan_joint",
+          "arm_rl_shoulder_lift_joint",
+          "arm_rl_elbow_joint",
+          "arm_rl_wrist_1_joint",
+          "arm_rl_wrist_2_joint",
+          "arm_rl_wrist_3_joint",
+          "arm_rl_gripper_sign",
+          "arm_rr_shoulder_pan_joint",
+          "arm_rr_shoulder_lift_joint",
+          "arm_rr_elbow_joint",
+          "arm_rr_wrist_1_joint",
+          "arm_rr_wrist_2_joint",
+          "arm_rr_wrist_3_joint",
+          "arm_rr_gripper_sign"
+        ]
+      }
+    },
+    "task_ranges": [
+      [
+        0,
+        1000
+      ]
+    ]
+  }
+}
